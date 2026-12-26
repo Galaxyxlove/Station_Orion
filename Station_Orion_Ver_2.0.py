@@ -4,9 +4,6 @@ import os
 import random
 import pygame
 
-# =====================================================================
-#  GAME DATA (unchanged from the original)
-# =====================================================================
 ROOMS = {
     "quarters": ("Your quarters. Red emergency lights flash. The corridor is east.", {"east": "corridor"}, ["keycard"]),
     "corridor": ("The main corridor. Control north, engine east, pod bay south, quarters west.", {"west": "quarters", "north": "control", "east": "engine", "south": "pod_bay"}, []),
@@ -60,9 +57,8 @@ ENDS = [
     ("ENDING 7 - VENTED: You opened AIRLOCK - DO NOT OPEN. The stars take you.", 0)
 ]
 
-# =====================================================================
 #  PYGAME SETUP
-# =====================================================================
+
 WIDTH, HEIGHT = 1020, 620
 BG = (14, 18, 28)
 PANEL_BG = (22, 28, 42)
@@ -81,19 +77,10 @@ PLAYER_SIZE = (30, 40)
 RAO_HURT_SIZE = (44, 22)
 RAO_OK_SIZE = (28, 40)
 
-# Put your own PNG files in an "assets" folder next to this script and they
-# will be used instead of the built-in drawings. Expected file names:
-#   player.png            (30x40 works well, any size is scaled)
-#   dr_rao_hurt.png       (lying on the floor)
-#   dr_rao_saved.png      (standing up)
-#   room_<name>.png       e.g. room_engine.png, room_lab.png, room_pod_bay.png
-#   item_<name>.png       e.g. item_wrench.png, item_oxygen_tank.png
 ASSET_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 
-
-# =====================================================================
 #  SPRITE LOADING / PROCEDURAL ART
-# =====================================================================
+
 def load_asset(name, size):
     """Load assets/<name>.png scaled to size, or return None if missing."""
     path = os.path.join(ASSET_DIR, name + ".png")
@@ -304,10 +291,7 @@ def build_sprites():
              for _ in range(90)]
     return sp, stars
 
-
-# =====================================================================
 #  GAME LOGIC (unchanged from the original)
-# =====================================================================
 def new_state():
     return {
         "rooms": copy.deepcopy(ROOMS),
@@ -429,10 +413,7 @@ def special_action(s, action):
     else:
         trigger_ending(s, action)
 
-
-# =====================================================================
 #  DRAWING
-# =====================================================================
 def wrap_text(text, font, max_w):
     words = text.split()
     lines, cur = [], ""
